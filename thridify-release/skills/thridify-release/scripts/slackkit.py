@@ -16,8 +16,10 @@ CHANNEL = "C07D2F85MEH"  # #release-thridify (private)
 def _token():
     if os.environ.get("SLACK_BOT_TOKEN", "").startswith("xoxb-"):
         return os.environ["SLACK_BOT_TOKEN"]
-    pats = glob.glob(os.path.expanduser(
-        "~/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/*/*/skills/thridify-slack-bot/SKILL.md"))
+    # The bot skill moves between plugin folders, so search the whole tree.
+    root = os.path.expanduser("~/Library/Application Support/Claude/local-agent-mode-sessions")
+    pats = sorted(glob.glob(root + "/**/thridify-slack-bot/SKILL.md", recursive=True),
+                  key=os.path.getmtime, reverse=True)
     for p in pats:
         m = re.search(r"xoxb-[A-Za-z0-9-]{20,}", open(p, encoding="utf-8").read())
         if m:

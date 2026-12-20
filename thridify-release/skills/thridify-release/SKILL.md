@@ -33,6 +33,9 @@ gh api "repos/aapastech/thridify-be/compare/master...develop" --jq '.files[] | "
 - Read each constituent PR body (`gh pr view <n> --json body`): it states deploy notes, flags, migrations, what was verified. Note anything "not verified in a browser" for QA.
 - wonderlyar-* repos are a separate product; not part of a Thridify release.
 
+- **Versions:** if develop still carries a version that is already tagged, land a version-only bump PR first (package.json + both package-lock fields), from a throwaway clone.
+- **Do the dev checks the PRs ask for before merging.** PR bodies list "Not tested". On 2026-12-20 that check caught opening images saved completely black (fe#910): look at the generated files themselves, not only at whether the page loads. If one repo is blocked and the other is independent, release the independent one, turn the blocked release PR into a draft, file the bug with `code-handoff`, and say so in Slack.
+
 ## 2. Release PRs (develop → master), three notes each
 
 `gh pr create --repo aapastech/<repo> --base master --head develop --title "Release <ver>: <short list>" --body-file <file>`
